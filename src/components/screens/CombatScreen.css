@@ -1,0 +1,182 @@
+.combat-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  color: #fff;
+  z-index: 30;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.combat-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(20,20,40,0.9));
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.combat-name { color: #fff; font-weight: bold; }
+.combat-level { color: #FFD700; }
+.combat-hp { color: #f66; }
+.combat-energy { color: #4CAF50; }
+.combat-mana { color: #9b59b6; }
+.combat-stats { color: #ccc; }
+
+.combat-monster {
+  margin-top: 20px;
+  text-align: center;
+  transition: transform 0.1s;
+}
+
+.combat-monster.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+.combat-player {
+  transition: transform 0.1s;
+}
+
+.combat-player.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.combat-monster canvas,
+.combat-player canvas {
+  image-rendering: pixelated;
+  display: block;
+  margin: 6px auto;
+}
+
+.monster-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.monster-hp-bar {
+  width: 120px;
+  height: 10px;
+  background: #333;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 8px auto;
+}
+
+.monster-hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e74c3c, #f44336);
+  transition: width 0.3s;
+}
+
+.monster-hp-text {
+  font-size: 12px;
+  color: #ccc;
+}
+
+.combat-vs {
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFD700;
+  margin: 10px 0;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.combat-log {
+  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(20,20,40,0.7));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  width: 300px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.combat-log div {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #ccc;
+}
+
+.combat-log div.latest {
+  color: #FFD700;
+  font-weight: bold;
+}
+
+.combat-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.action-btn {
+  padding: 14px 24px;
+  font-size: 15px;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.action-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.action-btn.attack {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.action-btn.skill {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.action-btn.defend {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.action-btn.run {
+  background: linear-gradient(135deg, #27ae60, #1e8449);
+}
+
+.aggressive-warning {
+  position: absolute;
+  top: 60px;
+  background: rgba(231, 76, 60, 0.9);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
